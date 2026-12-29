@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GrantTrail</title><link rel="stylesheet" href="style.css">
+<header><b>◈ GrantTrail</b><small>IDENTITY GOVERNANCE</small><button id="sample">New example</button><button id="import">Import JSON</button><input type="file" id="file" hidden accept=".json"><button id="save">Export review ↓</button></header>
+<main><div id="notice" role="status"></div>
+<div class="heading"><div><small>ACCESS REVIEW　 /　 LOCAL SESSION</small><h1>Permission review</h1></div><div id="progress"></div></div>
+<div class="layout"><section><div class="tools"><input id="search" placeholder="Find account…" aria-label="Find account"><select id="filter" aria-label="Filter findings"><option>All</option><option>Open</option><option>Critical</option><option>High</option><option>Reviewed</option></select></div><div id="queue"></div></section>
+<article id="case"></article></div>
+<details><summary>Effective permissions</summary><div id="inventory"></div></details>
+<p>Local review only. Decisions are recommendations. Export before leaving to keep your work.</p></main>
+<script src="engine.js"></script><script src="app.js"></script></html>

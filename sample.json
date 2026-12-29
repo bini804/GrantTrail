@@ -1,0 +1,22 @@
+{
+  "idleDays": 90,
+  "privileged": ["deploy.prod", "iam.write", "pay.approve"],
+  "conflicts": [["pay.create","pay.approve"],["code.merge","deploy.prod"]],
+  "roles": {
+    "reader": {"grants":["ledger.read"],"parents":[]},
+    "maker": {"grants":["pay.create"],"parents":["reader"]},
+    "approver": {"grants":["pay.approve"],"parents":["reader"]},
+    "finance": {"grants":[],"parents":["maker","approver"]},
+    "developer": {"grants":["code.merge"],"parents":[]},
+    "operator": {"grants":["deploy.prod"],"parents":[]},
+    "admin": {"grants":["iam.write"],"parents":["operator"]}
+  },
+  "accounts": [
+    {"id":"FIN-042","active":true,"mfa":true,"days":3,"assigned":["finance"]},
+    {"id":"OPS-017","active":true,"mfa":false,"days":14,"assigned":["admin"]},
+    {"id":"DEV-005","active":true,"mfa":true,"days":8,"assigned":["developer","operator"]},
+    {"id":"LAB-006","active":false,"mfa":true,"days":98,"assigned":["reader"]},
+    {"id":"FIN-033","active":true,"mfa":true,"days":114,"assigned":["maker"]},
+    {"id":"OPS-001","active":true,"mfa":true,"days":1,"assigned":["operator"]}
+  ]
+}

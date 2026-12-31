@@ -1,5 +1,7 @@
 # GrantTrail
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Review effective access from a local identity snapshot. Trace privileges through inherited roles, identify conflicts and document follow-up decisions without changing a live directory.
 
 ![GrantTrail showing five access findings for six synthetic accounts and the two paths giving FIN-042 both payment creation and approval](./preview.png)
@@ -28,3 +30,34 @@ Use [sample.json](./sample.json) as the schema. IDs use letters, numbers, dots, 
 Run `node --test test.cjs` with Node.js 20+. Eight tests cover rule evaluation, cycles, unknown roles, review validation and export/import reconstruction.
 
 Up to 500 accounts, 100 roles and 5,000 decision records. Use small trusted snapshots. Broad inheritance can expand memory use. This tool assumes additive permissions without explicit deny rules. Decisions are advisory. The review history is editable JSON without independent proof of approval. Export before refreshing or closing.
+
+## Local walkthrough
+
+![Animated walkthrough of GrantTrail showing access decisions with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/GrantTrail.git
+cd GrantTrail
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Identity snapshot"] --> B["Inherited role analysis"]
+    B --> C["Access decisions"]
+```
+
